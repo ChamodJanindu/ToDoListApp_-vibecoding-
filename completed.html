@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeTasks - Archive</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Quests</a>
+        <a href="add.html">+ New Quest</a>
+        <a href="completed.html" class="active">Archive</a>
+        <button id="theme-toggle" onclick="toggleTheme()">🌓</button>
+    </nav>
+
+    <main>
+        <!-- TIER INTRODUCTION ROW -->
+        <div class="lore-intro">
+            <div class="lore-card" style="color: var(--tier-bronze);">
+                <div style="font-size: 2.5rem; position: relative;">🪵<span style="position:absolute; font-size: 1.2rem; top:50%; left:50%; transform:translate(-50%,-50%)">🔪</span></div>
+                <strong>Bronze</strong>
+                <div class="lore-popup">
+                    <h3>The Novice</h3>
+                    <p>"Every legend was once a beginner."</p>
+                    <small>Complete 10 quests of the same type.</small>
+                </div>
+            </div>
+            <div class="lore-card" style="color: var(--tier-silver);">
+                <div style="font-size: 2.5rem; position: relative;">🔘<span style="position:absolute; font-size: 1.2rem; top:50%; left:50%; transform:translate(-50%,-50%)">⚔️</span></div>
+                <strong>Silver</strong>
+                <div class="lore-popup">
+                    <h3>The Apprentice</h3>
+                    <p>"Consistency is the path to power."</p>
+                    <small>Complete 25 quests of the same type.</small>
+                </div>
+            </div>
+            <div class="lore-card" style="color: var(--tier-gold);">
+                <div style="font-size: 2.5rem; position: relative;">🟡<span style="position:absolute; font-size: 1.2rem; top:50%; left:50%; transform:translate(-50%,-50%)">🗡️</span></div>
+                <strong>Gold</strong>
+                <div class="lore-popup">
+                    <h3>The Master</h3>
+                    <p>"Excellence is a habit, not a fluke."</p>
+                    <small>Complete 50 quests of the same type.</small>
+                </div>
+            </div>
+            <div class="lore-card" style="color: var(--tier-diamond);">
+                <div style="font-size: 2.5rem; position: relative;">💎<span style="position:absolute; font-size: 1.2rem; top:50%; left:50%; transform:translate(-50%,-50%)">🪓</span></div>
+                <strong>Diamond</strong>
+                <div class="lore-popup">
+                    <h3>The Legend</h3>
+                    <p>"Harder than stone, clearer than sky."</p>
+                    <small>Complete 100 quests of the same type.</small>
+                </div>
+            </div>
+            <div class="lore-card" style="color: var(--tier-goat);">
+                <div style="font-size: 2.5rem; position: relative;">👑<span style="position:absolute; font-size: 1.2rem; top:50%; left:50%; transform:translate(-50%,-50%)">🌌</span></div>
+                <strong>GOAT</strong>
+                <div class="lore-popup">
+                    <h3>The Deity</h3>
+                    <p>"Beyond time, beyond limits."</p>
+                    <small>Complete 1000 quests of the same type.</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPLIT LOG AND HALL OF FAME -->
+        <div class="split-container">
+            <div class="split-left">
+                <h2 style="margin-top:0;">📜 Quest Log</h2>
+                <div id="completed-container">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+
+            <div class="split-right">
+                <h2 style="margin-top:0;">🏆 Hall of Fame</h2>
+                <div id="achievement-grid">
+                    <!-- Loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

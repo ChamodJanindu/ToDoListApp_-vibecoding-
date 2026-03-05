@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeTasks - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="active">Quests</a>
+        <a href="add.html">+ New Quest</a>
+        <a href="completed.html">Archive</a>
+        <button id="theme-toggle" onclick="toggleTheme()">🌓</button>
+    </nav>
+
+    <main>
+        <!-- COUNTDOWNS (< 24h) -->
+        <div id="countdown-container" class="countdown-section">
+            <!-- Urgent timers loaded here -->
+        </div>
+
+        <h1>Active Quests</h1>
+        
+        <div class="controls" style="background: var(--bg-card); padding: 15px; border-radius: 10px; margin-bottom: 20px; display: flex; gap: 10px;">
+            <select id="sort-select">
+                <option value="priority-desc">Priority: High to Low</option>
+                <option value="date-asc">Due Date: Soonest First</option>
+            </select>
+            <input type="text" id="filter-search" placeholder="Filter by name..." style="margin:0;">
+        </div>
+
+        <div id="task-list">
+            <!-- Standard tasks loaded here -->
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

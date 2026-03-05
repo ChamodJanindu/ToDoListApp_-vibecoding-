@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeTasks - Add</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Quests</a>
+        <a href="add.html" class="active">+ New Quest</a>
+        <a href="completed.html">Archive</a>
+        <button id="theme-toggle" onclick="toggleTheme()">🌓</button>
+    </nav>
+
+    <main>
+        <div class="add-split-container">
+            <!-- MAIN FORM -->
+            <div class="add-main">
+                <h1>Initialize New Quest</h1>
+                <div style="background: var(--bg-card); padding: 30px; border-radius: 15px; box-shadow: var(--shadow);">
+                    <form id="add-task-form">
+                        <div class="input-group">
+                            <label>Quest Name</label>
+                            <input type="text" id="task-input" placeholder="Search existing or type new..." autocomplete="off" required>
+                            <div id="autocomplete-list" class="autocomplete-list"></div>
+                        </div>
+
+                        <div style="margin-bottom: 20px;">
+                            <label>Description (Max 50 characters)</label>
+                            <input type="text" id="desc-input" maxlength="50" placeholder="A brief note about this quest...">
+                        </div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                            <div>
+                                <label>Priority</label>
+                                <select id="priority-input">
+                                    <option value="1">Low (Chill)</option>
+                                    <option value="2">Medium (Steady)</option>
+                                    <option value="3">High (Focused)</option>
+                                    <option value="4">Urgent (CRITICAL)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Due Date</label>
+                                <input type="date" id="date-input" required>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 20px;">
+                            <label>Due Time (Optional)</label>
+                            <input type="time" id="time-input">
+                        </div>
+
+                        <div style="margin-bottom: 30px;">
+                            <label>Recurrence</label>
+                            <select id="recurrence-type">
+                                <option value="none">One-time Quest</option>
+                                <option value="daily">Daily Grind</option>
+                                <option value="weekly">Weekly Routine</option>
+                                <option value="monthly">Monthly Ritual</option>
+                            </select>
+                            <div id="recurrence-options" class="recurrence-options">
+                                <div id="weekly-options" style="display:none;">
+                                    <p>Select Days:</p>
+                                    <label><input type="checkbox" value="0"> Sun</label>
+                                    <label><input type="checkbox" value="1"> Mon</label>
+                                    <label><input type="checkbox" value="2"> Tue</label>
+                                    <label><input type="checkbox" value="3"> Wed</label>
+                                    <label><input type="checkbox" value="4"> Thu</label>
+                                    <label><input type="checkbox" value="5"> Fri</label>
+                                    <label><input type="checkbox" value="6"> Sat</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 10px;">
+                            <button type="submit" style="flex: 2; background: var(--primary); color: white; padding: 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">START QUEST</button>
+                            <button type="button" onclick="saveAsPreset()" style="flex: 1; background: var(--secondary); color: white; padding: 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">SAVE PRESET</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- PRESETS SIDEBAR -->
+            <div class="add-presets">
+                <h2>📜 Quest Presets</h2>
+                <div id="preset-list">
+                    <!-- Presets loaded here -->
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 20px;">Presets store the name, priority, and description for quick reuse.</p>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
