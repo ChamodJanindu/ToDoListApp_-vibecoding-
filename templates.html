@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeTasks - More Templates</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 40px 20px;
+            padding-top: 60px;
+        }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html">Quests</a>
+        <a href="add.html" class="active">+ New Quest</a>
+        <a href="completed.html">Archive</a>
+        <button id="theme-toggle" onclick="toggleTheme()">🌓</button>
+    </nav>
+
+    <main>
+        <a href="add.html" class="back-btn">← Back to Forge</a>
+        <h1>Extended Quest Library</h1>
+        <p style="color: var(--text-muted);">Select a template to initialize it in your quest forge.</p>
+
+        <div class="templates-grid">
+            <div class="quick-card" onclick="selectTemplate('Hydration Hero', 'Consume 2L of the elixir of life.', 1)" data-animation="float">
+                <div class="quick-icon">💧</div>
+                <div class="quick-info"><p>Health</p><h3>Hydration Hero</h3></div>
+            </div>
+            <div class="quick-card" onclick="selectTemplate('Digital Detox', 'No screens for 1 hour. Reconnect with reality.', 2)" data-animation="pulse">
+                <div class="quick-icon">📵</div>
+                <div class="quick-info"><p>Focus</p><h3>Digital Detox</h3></div>
+            </div>
+            <div class="quick-card" onclick="selectTemplate('Code Sorcery', 'Write clean code and vanquish bugs.', 3)" data-animation="glow">
+                <div class="quick-icon">💻</div>
+                <div class="quick-info"><p>Skill</p><h3>Code Sorcery</h3></div>
+            </div>
+            <div class="quick-card" onclick="selectTemplate('Tidy Sanctum', 'Clean your workspace for better focus.', 1)" data-animation="sway">
+                <div class="quick-icon">🧹</div>
+                <div class="quick-info"><p>Organization</p><h3>Tidy Sanctum</h3></div>
+            </div>
+            <div class="quick-card" onclick="selectTemplate('Social Link', 'Reach out to a friend or ally.', 1)" data-animation="wobble">
+                <div class="quick-icon">🤝</div>
+                <div class="quick-info"><p>Social</p><h3>Social Link</h3></div>
+            </div>
+            <div class="quick-card" onclick="selectTemplate('Financial Druid', 'Review your gold coins and expenses.', 2)" data-animation="pulse">
+                <div class="quick-icon">💰</div>
+                <div class="quick-info"><p>Finance</p><h3>Financial Druid</h3></div>
+            </div>
+            <div class="quick-card" onclick="selectTemplate('Creative Spark', 'Draw, write, or create something new.', 2)" data-animation="glow">
+                <div class="quick-icon">🎨</div>
+                <div class="quick-info"><p>Creative</p><h3>Creative Spark</h3></div>
+            </div>
+            <div class="quick-card" onclick="selectTemplate('Rest & Recovery', 'Get 8 hours of restorative slumber.', 4)" data-animation="float">
+                <div class="quick-icon">🛌</div>
+                <div class="quick-info"><p>Health</p><h3>Rest & Recovery</h3></div>
+            </div>
+            <div class="quick-card" onclick="selectTemplate('Gourmet Chef', 'Try a completely new recipe today.', 2)" data-animation="sway">
+                <div class="quick-icon">🍳</div>
+                <div class="quick-info"><p>Cooking</p><h3>Gourmet Chef</h3></div>
+            </div>
+            <div class="quick-card" onclick="selectTemplate('Language Bard', 'Learn 10 new words in another tongue.', 2)" data-animation="wobble">
+                <div class="quick-icon">🗣️</div>
+                <div class="quick-info"><p>Learning</p><h3>Language Bard</h3></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        function selectTemplate(name, desc, priority) {
+            localStorage.setItem('pendingTemplate', JSON.stringify({ name, desc, priority }));
+            window.location.href = 'add.html';
+        }
+    </script>
+</body>
+</html>

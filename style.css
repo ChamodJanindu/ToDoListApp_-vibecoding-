@@ -199,6 +199,165 @@ main { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
     padding-left: 15px;
 }
 
+/* Quick Quest Templates Section */
+.quick-quests {
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.quick-quests-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.quick-quests-row {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;
+    padding: 50px 10px 20px 10px; /* Space on top for pop-out icons */
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    width: 100%;
+}
+
+.quick-quests-row::-webkit-scrollbar {
+    display: none;
+}
+
+/* Hover Scroll Zones */
+.scroll-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 80px;
+    z-index: 100;
+    cursor: pointer;
+    opacity: 0; /* Invisible but functional */
+}
+
+.scroll-zone-left { left: 0; background: linear-gradient(to right, var(--bg-main), transparent); }
+.scroll-zone-right { right: 0; background: linear-gradient(to left, var(--bg-main), transparent); }
+
+.quick-card {
+    flex: 0 0 160px;
+    height: 180px;
+    background: var(--bg-card);
+    border-radius: 20px;
+    position: relative;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    margin-top: 20px;
+    overflow: visible; /* Crucial for pop-out */
+}
+
+.quick-card:hover {
+    transform: translateY(5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.quick-icon {
+    font-size: 5rem; /* Larger image */
+    position: absolute;
+    top: -40px; /* Popping outside from top */
+    left: 50%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 10px 10px rgba(0,0,0,0.2));
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 2;
+}
+
+.quick-card:hover .quick-icon {
+    transform: translateX(-50%) scale(1.1);
+}
+
+.quick-info {
+    position: relative;
+    z-index: 3; /* In front of image */
+}
+
+.quick-info h3 {
+    margin: 0;
+    font-size: 1.4rem; /* Larger names */
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.1;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    background: linear-gradient(to top, var(--bg-card) 60%, transparent);
+    padding-top: 10px;
+}
+
+.quick-info p {
+    margin: 5px 0 0 0;
+    font-size: 0.8rem;
+    color: var(--primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* More Tab Styling */
+.quick-card.more-tab {
+    background: var(--primary);
+    justify-content: center;
+    align-items: center;
+    border: 2px dashed rgba(255,255,255,0.3);
+}
+
+.quick-card.more-tab .quick-icon {
+    top: 50%;
+    transform: translate(-50%, -80%);
+    font-size: 3rem;
+    color: white;
+}
+
+.quick-card.more-tab h3 {
+    color: white;
+    background: none;
+    text-align: center;
+}
+
+/* Specific Animations */
+[data-animation="pulse"]:hover .quick-icon { animation: pulse 1s infinite; }
+[data-animation="float"]:hover .quick-icon { animation: float 2s infinite ease-in-out; }
+[data-animation="wobble"]:hover .quick-icon { animation: wobble 0.8s infinite; }
+[data-animation="glow"]:hover { animation: glow 1.5s infinite alternate; }
+[data-animation="sway"]:hover .quick-icon { animation: sway 1.5s infinite ease-in-out; }
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes wobble {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+    100% { transform: rotate(0deg); }
+}
+
+@keyframes glow {
+    from { box-shadow: var(--shadow); border-color: var(--primary); }
+    to { box-shadow: 0 0 20px var(--secondary); border-color: var(--secondary); }
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+}
+
 /* Forms & UI Elements */
 .add-split-container { display: flex; gap: 20px; }
 .add-main { flex: 2; }

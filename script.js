@@ -145,6 +145,15 @@ if (addForm) {
     });
 
     renderPresets();
+
+    // Check for template selected from templates.html
+    const pending = JSON.parse(localStorage.getItem('pendingTemplate'));
+    if (pending) {
+        setTimeout(() => {
+            fillQuickQuest(pending.name, pending.desc, pending.priority);
+            localStorage.removeItem('pendingTemplate');
+        }, 300);
+    }
 }
 
 // --- PRESETS ---
@@ -182,6 +191,40 @@ function renderPresets() {
         container.appendChild(div);
     });
 }
+
+let scrollInterval;
+function startScroll(direction) {
+    const row = document.getElementById('quick-row');
+    if (!row) return;
+    scrollInterval = setInterval(() => {
+        row.scrollLeft += direction * 10;
+    }, 16);
+}
+function stopScroll() {
+    clearInterval(scrollInterval);
+}
+
+function fillQuickQuest(name, desc, priority) {
+    const nameInput = document.getElementById('task-input');
+    const descInput = document.getElementById('desc-input');
+    const priorityInput = document.getElementById('priority-input');
+
+    if (nameInput) nameInput.value = name;
+    if (descInput) descInput.value = desc;
+    if (priorityInput) priorityInput.value = priority;
+
+    // Highlight the form for feedback
+    const formContainer = document.querySelector('.add-main');
+    if (formContainer) {
+        formContainer.style.transition = '0.3s';
+        formContainer.style.transform = 'scale(1.02)';
+        setTimeout(() => formContainer.style.transform = 'scale(1)', 300);
+        formContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    
+    showToast(`Template "${name}" applied!`);
+}
+
 function deletePreset(idx) {
     presets.splice(idx, 1);
     save();

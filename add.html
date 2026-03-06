@@ -16,6 +16,59 @@
     </nav>
 
     <main>
+        <!-- QUICK QUEST TEMPLATES -->
+        <section class="quick-quests">
+            <h2 style="margin-top: 0;">Quick Start Templates</h2>
+            <div class="quick-quests-wrapper">
+                <div class="scroll-zone scroll-zone-left" onmouseover="startScroll(-1)" onmouseout="stopScroll()"></div>
+                <div class="quick-quests-row" id="quick-row">
+                    <div class="quick-card" onclick="fillQuickQuest('Iron Temple', 'Crush those weights and level up strength!', 3)" data-animation="pulse">
+                        <div class="quick-icon">🏋️‍♂️</div>
+                        <div class="quick-info">
+                            <p>Workout</p>
+                            <h3>Iron Temple</h3>
+                        </div>
+                    </div>
+                    <div class="quick-card" onclick="fillQuickQuest('Mindful Zen', 'Quiet the chaos and find inner peace.', 1)" data-animation="float">
+                        <div class="quick-icon">🧘‍♀️</div>
+                        <div class="quick-info">
+                            <p>Meditation</p>
+                            <h3>Mindful Zen</h3>
+                        </div>
+                    </div>
+                    <div class="quick-card" onclick="fillQuickQuest('Arcane Studies', 'Absorb knowledge and level up your INT.', 2)" data-animation="wobble">
+                        <div class="quick-icon">📚</div>
+                        <div class="quick-info">
+                            <p>Learning</p>
+                            <h3>Arcane Studies</h3>
+                        </div>
+                    </div>
+                    <div class="quick-card" onclick="fillQuickQuest('Fuel the Engine', 'Prepare a meal worthy of a hero.', 2)" data-animation="glow">
+                        <div class="quick-icon">🥗</div>
+                        <div class="quick-info">
+                            <p>Healthy Eating</p>
+                            <h3>Fuel the Engine</h3>
+                        </div>
+                    </div>
+                    <div class="quick-card" onclick="fillQuickQuest('Nature Wanderer', 'Traverse the wild lands for 30 mins.', 1)" data-animation="sway">
+                        <div class="quick-icon">🥾</div>
+                        <div class="quick-info">
+                            <p>Adventure</p>
+                            <h3>Nature Wanderer</h3>
+                        </div>
+                    </div>
+                    <!-- MORE TAB -->
+                    <div class="quick-card more-tab" onclick="window.location.href='templates.html'">
+                        <div class="quick-icon">➕</div>
+                        <div class="quick-info">
+                            <h3>More Quests</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="scroll-zone scroll-zone-right" onmouseover="startScroll(1)" onmouseout="stopScroll()"></div>
+            </div>
+        </section>
+
         <div class="add-split-container">
             <!-- MAIN FORM -->
             <div class="add-main">
